@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="t2V7PEfGWKOJzG-XZtQbYPzpbiCbB3_vdH4elVRFw7A" />
+    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bloomora AI — Your Personal Learning Space</title>
+<style>
+:root{--bg:#0c1020;--panel:#151b30;--panel2:#1b2340;--text:#f4f6ff;--muted:#a4aecb;--accent:#8b7cff;--accent2:#45d6c8;--border:rgba(255,255,255,.09);--shadow:0 18px 50px rgba(0,0,0,.25)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 85% -10%,#3b3470 0,transparent 34%),radial-gradient(ellipse at 0% 100%,#173c4b 0,transparent 28%),var(--bg);color:var(--text);min-height:100vh;transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a.secondary{display:inline-block;text-decoration:none}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+#setup{min-height:100vh;display:grid;place-items:center;padding:24px}.setup-card{width:min(620px,100%);background:rgba(21,27,48,.94);border:1px solid var(--border);padding:34px;border-radius:26px;box-shadow:var(--shadow)}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--accent2)}.eyebrow{color:var(--accent2);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-top:26px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}h2{margin:0 0 8px;font-size:24px}p{line-height:1.6}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.field input,.field select,.chat-input,.note-input{width:100%;background:#0e1427;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:13px;outline:none}.field input:focus,.field select:focus,.chat-input:focus{border-color:var(--accent)}
+.primary{background:linear-gradient(135deg,var(--accent),#6558e8);color:white;padding:13px 18px;border-radius:12px;font-weight:750;box-shadow:0 8px 24px #6558e833}.primary:hover{filter:brightness(1.1)}.secondary{background:#252d4b;color:var(--text);padding:11px 15px;border-radius:11px}.full{width:100%}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#10162a;border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:24px;flex-shrink:0}.brand{padding:0 10px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;font-weight:650}.nav button:hover,.nav button.active{background:linear-gradient(110deg,#332e62,#202c49);color:white}.nav button span{display:inline-block;width:27px}
+.profile-mini{margin-top:auto;background:var(--panel);padding:13px;border-radius:14px;display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#10162a}
+.main{flex:1;min-width:0;padding:34px clamp(18px,4vw,52px);max-width:1550px;margin:auto;width:100%}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.topbar h2{font-size:20px}.tag{background:#252447;color:#c8c1ff;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:700}
+.page{display:none}.page.active{display:block}.welcome{font-size:clamp(28px,4vw,38px);letter-spacing:-1.4px;margin:0}.welcome em{font-style:normal;color:var(--accent2)}.subhead{color:var(--muted);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--panel) 82%,var(--accent)));border:1px solid var(--border);border-radius:21px;padding:22px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}.feature:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}.feature{min-height:175px;display:flex;flex-direction:column;align-items:flex-start}.icon{font-size:25px;margin-bottom:13px}.feature h3{margin:0 0 6px}.feature p{font-size:13px;color:var(--muted);margin:0 0 16px}.feature button{margin-top:auto}.stat{font-size:28px;font-weight:850;margin:8px 0}.section-title{margin:28px 0 14px}.wide{grid-column:span 2}
+.chat-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:16px}.chatbox{height: min(62vh,610px);min-height:390px;display:flex;flex-direction:column}.messages{overflow:auto;display:flex;flex-direction:column;gap:12px;padding:5px 2px 15px;flex:1}.bubble{max-width:82%;padding:12px 14px;border-radius:14px;line-height:1.5;font-size:14px;white-space:pre-wrap}.bot{background:#252d4b;align-self:flex-start}.user{background:#6558c9;align-self:flex-end}.chatbar{display:flex;gap:9px}.chat-input{flex:1}.hint-card{font-size:13px;color:var(--muted)}.voice-card{text-align:center;padding:45px 20px}.mic{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#4c9ce8);color:white;font-size:40px;margin:25px auto;box-shadow:0 0 0 12px #8b7cff18}.mic.listening{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 25px #8b7cff10}}.voice-result{background:#0e1427;padding:15px;border-radius:12px;max-width:600px;margin:20px auto;text-align:left;min-height:55px}
+.note-input{min-height:130px;resize:vertical;margin:12px 0}.note{padding:13px;border:1px solid var(--border);border-radius:12px;margin-top:10px;background:#10172b}.note strong{display:block;margin-bottom:5px}.empty{color:var(--muted);padding:20px;text-align:center}
+.timer{font-size:64px;font-weight:850;letter-spacing:2px;margin:25px 0}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+body.light{--bg:#f3f5fc;--panel:#ffffff;--panel2:#eef1fb;--text:#182039;--muted:#5f6b86;--border:rgba(20,30,60,.13);--shadow:0 14px 40px rgba(25,35,70,.08);background:radial-gradient(ellipse at 85% -10%,#d9d4ff 0,transparent 34%),radial-gradient(ellipse at 0% 100%,#d5f1ef 0,transparent 28%),var(--bg)}
+body.light .sidebar{background:#e9ecf8}body.light .field input,body.light .field select,body.light .chat-input,body.light .note-input,body.light .voice-result{background:#f5f6fc;color:var(--text)}body.light .bot{background:#e8eaf7;color:#182039}body.light .secondary{background:#e5e8f6;color:#182039}body.light .profile-mini{background:#fff}
+body.large-text{font-size:18px}body.compact-layout .card{padding:15px;border-radius:15px}body.compact-layout .grid{gap:10px}body.compact-layout .main{padding-top:20px;padding-bottom:20px}
+body.accent-blue{--accent:#4c9cf0;--accent2:#55d9e8}body.accent-green{--accent:#35b98a;--accent2:#9ae6b4}body.accent-pink{--accent:#e879b5;--accent2:#ffb4d8}
+@media(max-width:900px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-layout{grid-template-columns:1fr}.chat-layout>.card:last-child{display:none}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:3px 8px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px;font-size:12px}.nav button span{width:20px}.profile-mini{display:none}.main{padding:22px 15px}.grid{grid-template-columns:1fr}.wide{grid-column:span 1}.form-grid{grid-template-columns:1fr}.setup-card{padding:24px}.topbar{margin-bottom:22px}.topbar .tag{display:none}}
+
+.attach-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;border:1px solid var(--border);border-radius:12px;font-size:25px;cursor:pointer;background:var(--panel);color:var(--text)}
+.attachment-tray{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.attachment-chip{font-size:12px;border:1px solid var(--border);padding:6px 9px;border-radius:9px;background:var(--panel)}
+.plans-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.plan-card{display:flex;flex-direction:column;gap:12px}.plan-card ul{padding-left:20px;line-height:1.9;color:var(--muted);flex:1}
+.price{font-size:34px;font-weight:800;margin:0}.price small{font-size:13px;color:var(--muted);font-weight:500}
+.featured-plan{border:1px solid var(--accent);box-shadow:0 12px 40px #7b70e51a}
+@media(max-width:760px){.plans-grid{grid-template-columns:1fr}}
+</style>
+<style>body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}</style></head>
+<body>
+<div id="login" class="hidden" style="position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px"><form id="loginForm" class="card" style="width:min(380px,100%)"><h2>Sign in to Bloomora</h2><p><input id="email" type="email" required placeholder="Email" class="chat-input"></p><p><input id="password" type="password" required minlength="8" placeholder="Password (8+ characters)" class="chat-input"></p><button class="primary full" value="in">Sign in</button><p><button class="secondary full" value="up">Create account</button></p><p id="loginMsg" class="small" role="alert"></p></form></div>
+<section id="setup">
+ <div class="setup-card">
+  <div class="logo">bloomora<span>AI</span> ✦</div>
+  <div class="eyebrow">Your personal learning companion</div>
+  <h1>Let's make learning <em style="color:var(--accent2)">personal.</em></h1>
+  <p class="muted">Tell us a little about yourself. We'll use this to tailor your learning space.</p>
+  <form id="profileForm">
+   <div class="form-grid">
+    <div class="field"><label for="studentName">Your name *</label><input id="studentName" required maxlength="50" placeholder="Enter your name"></div>
+    <div class="field"><label for="studentClass">Your class *</label><select id="studentClass" required><option value="">Select class</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+    <div class="field"><label for="studentBoard">Board *</label><select id="studentBoard" required><option value="">Select board</option><option>CBSE</option><option>ICSE</option><option>State Board</option><option>Other</option></select></div>
+    <div class="field"><label for="studentLanguage">Preferred language</label><select id="studentLanguage"><option>English</option><option>Hindi</option></select></div>
+    <div class="field" style="grid-column:1/-1"><label for="studentSubjects">Subjects (optional)</label><input id="studentSubjects" placeholder="e.g. Maths, Science, English"></div>
+   </div>
+   <button class="primary full" type="submit">Create my learning space →</button>
+  </form>
+  <p class="small">Your profile is saved in this browser on this device. Don't enter sensitive personal information.</p>
+ </div>
+</section>
+
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand logo">bloomora<span>AI</span> ✦</div>
+  <nav class="nav">
+   <button class="active" data-page="home"><span>⌂</span>Dashboard</button>
+   <button data-page="chat"><span>✦</span>AI Chatbot</button>
+   <button data-page="voice"><span>🎙</span>Voice Assistant</button>
+   <button data-page="notes"><span>▤</span>My Notes</button>
+   <button data-page="lectures"><span>▶</span>Lecture Studio</button>
+   <button data-page="flashcards"><span>▣</span>Flashcards</button>
+   <button data-page="music"><span>♫</span>Study Music</button>
+   <button data-page="focus"><span>◷</span>Focus Mode</button>
+   <button data-page="customize"><span>⚙</span>Customize</button>
+   <button data-page="quiz"><span>?</span>Quizzes</button>
+<button data-page="progress"><span>▥</span>Progress</button>
+<button data-page="profile"><span>◎</span>My Profile</button>
+  </nav>
+  <div class="profile-mini"><div class="avatar" id="miniAvatar">S</div><div><strong id="miniName">Student</strong><div class="small" id="miniClass">Class</div></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><div class="small">YOUR LEARNING SPACE</div><h2 id="pageHeading">Dashboard</h2></div><div style="display:flex;align-items:center;gap:10px"><button class="secondary" id="quickTheme" type="button" title="Toggle light and dark mode">☀️ / 🌙</button><div class="tag" id="boardTag">CBSE • Class 10</div></div></header>
+
+  <section id="home" class="page active">
+   <h1 class="welcome">Hey, <em id="helloName">Student</em> 👋</h1>
+   <p class="subhead" id="welcomeLine">Ready to learn something new today?</p>
+   <div class="grid">
+    <div class="card feature"><div class="icon">💬</div><h3>AI Chatbot</h3><p>Ask questions and understand concepts step by step.</p><button class="secondary" onclick="showPage('chat')">Start chatting →</button></div>
+    <div class="card feature"><div class="icon">🎙️</div><h3>Voice Assistant</h3><p>Speak your doubt and hear the answer aloud.</p><button class="secondary" onclick="showPage('voice')">Talk to Bloomora →</button></div>
+    <div class="card feature"><div class="icon">📝</div><h3>My Notes</h3><p>Save important ideas and revision notes in one place.</p><button class="secondary" onclick="showPage('notes')">Open notes →</button></div>
+    <div class="card feature"><div class="icon">▶️</div><h3>Lecture Studio</h3><p>Turn a topic into a structured lesson outline.</p><button class="secondary" onclick="showPage('lectures')">Create a lecture →</button></div>
+    <div class="card feature"><div class="icon">🗂️</div><h3>Flashcards</h3><p>Create quick question-and-answer cards for revision.</p><button class="secondary" onclick="showPage('flashcards')">Revise now →</button></div>
+    <div class="card feature"><div class="icon">🎧</div><h3>Study Music</h3><p>Open a study playlist while you work.</p><button class="secondary" onclick="showPage('music')">Play music →</button></div>
+    <div class="card feature"><div class="icon">⏱️</div><h3>Focus Mode</h3><p>Use a study timer to stay focused.</p><button class="secondary" onclick="showPage('focus')">Start focus →</button></div>
+    <div class="card feature"><div class="icon">📚</div><h3>My Learning Profile</h3><p>Your class, board, language and subjects.</p><button class="secondary" onclick="showPage('profile')">View profile →</button></div>
+    <div class="card feature"><div class="icon">✨</div><h3>Coming next</h3><p>Practice tests, flashcards and personalised lectures.</p><span class="tag">In development</span></div>
+   </div>
+  </section>
+
+  <section id="chat" class="page">
+   <h1 class="welcome">AI <em>Chatbot</em> 💬</h1><p class="subhead">Ask a question about your studies. Bloomora will use your class and board as context.</p>
+   <div class="chat-layout">
+    <div class="card chatbox"><div class="messages" id="messages"><div class="bubble bot">Hi! I'm your Bloomora study assistant. What would you like help understanding today?</div></div><div id="attachmentTray" class="attachment-tray" aria-live="polite"></div>
+    <form class="chatbar" id="chatForm">
+      <label class="attach-btn" title="Attach files">＋<input id="chatFiles" type="file" multiple hidden accept="image/*,.pdf,.txt,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv"></label>
+      <input class="chat-input" id="chatInput" placeholder="Message Bloomora..." autocomplete="off" required>
+      <button class="primary">Send</button>
+    </form>
+    <p class="small" style="margin:8px 0 0">Attach multiple files. Actual upload capacity depends on your connected server and storage.</p></div>
+    <div class="card hint-card"><h3>Try asking</h3><p>• Explain photosynthesis simply.</p><p>• Help me understand quadratic equations.</p><p>• Give me a quick revision plan.</p><hr style="border-color:var(--border)"><p><strong>Learning context</strong></p><p id="chatContext">Class 10 • CBSE</p><p class="small">For document-aware tutoring, connect the secure AI service described in the setup notes.</p><hr style="border-color:var(--border)"><h3>🎨 Learning image studio</h3><p class="small">Create an educational illustration or diagram from a prompt.</p><textarea id="imagePrompt" class="note-input" style="min-height:85px" placeholder="e.g. A labelled diagram of the human eye for Class 10"></textarea><button class="primary" id="generateImageAI">Create learning image</button><div id="imageResult" style="margin-top:12px"></div></div>
+   </div>
+  </section>
+
+  <section id="voice" class="page">
+   <h1 class="welcome">Voice <em>Assistant</em> 🎙️</h1><p class="subhead">Tap the microphone, speak your question, and let your browser read the response aloud.</p>
+   <div class="card voice-card"><div class="tag">VOICE LEARNING</div><h2 style="margin-top:18px">What would you like to learn?</h2><p class="muted">Allow microphone access when your browser asks.</p><button class="mic" id="micButton" aria-label="Start listening">🎙️</button><p id="voiceStatus" class="muted">Tap to start speaking</p><div class="voice-result" id="voiceResult">Your recognised speech will appear here.</div><div class="actions"><button class="secondary" id="speakButton">🔊 Read response</button><button class="secondary" id="stopSpeakButton">Stop audio</button></div><p class="small" style="max-width:600px;margin:20px auto 0">Speech recognition availability depends on your browser. Voice answers in this demo are not generated by a live AI service.</p></div>
+  </section>
+
+  <section id="notes" class="page">
+   <h1 class="welcome">My <em>Notes</em> 📝</h1><p class="subhead">Keep your important study points organised.</p>
+   <div class="card"><div class="field"><label for="noteTitle">Note title</label><input class="chat-input" id="noteTitle" placeholder="e.g. Chemical reactions"></div><div class="actions" style="justify-content:flex-start;margin:10px 0">
+    <button type="button" class="secondary" data-format="bold"><b>B</b></button>
+    <button type="button" class="secondary" data-format="italic"><i>I</i></button>
+    <button type="button" class="secondary" data-format="underline"><u>U</u></button>
+    <button type="button" class="secondary" data-format="bullet">• List</button>
+    <button type="button" class="secondary" data-format="heading">H</button>
+   </div>
+   <textarea class="note-input" id="noteBody" placeholder="Write your notes here... Use the buttons above to format text."></textarea>
+   <div class="actions" style="justify-content:flex-start;margin:10px 0"><button class="secondary" id="generateNotesAI">Generate notes with AI ✨</button><button class="secondary" id="summariseNotesAI">Summarise my notes</button></div>
+   <button class="primary" id="saveNote">Save note</button><div id="notesList"></div></div>
+  </section>
+
+
+  <section id="lectures" class="page">
+   <h1 class="welcome">Lecture <em>Studio</em> ▶️</h1>
+   <p class="subhead">Build a clear lesson plan for a topic in your class and board.</p>
+   <div class="card">
+    <div class="form-grid">
+     <div class="field"><label for="lectureSubject">Subject</label><input id="lectureSubject" placeholder="e.g. Science"></div>
+     <div class="field"><label for="lectureTopic">Topic or chapter</label><input id="lectureTopic" placeholder="e.g. Light – Reflection"></div>
+     <div class="field"><label for="lectureLevel">Explanation style</label><select id="lectureLevel"><option>Simple and beginner-friendly</option><option>Detailed board-exam revision</option><option>Quick revision</option></select></div>
+     <div class="field"><label for="lectureLanguage">Language</label><select id="lectureLanguage"><option>English</option><option>Hindi</option></select></div>
+    </div>
+    <button class="primary" id="makeLecture">Create personalised lecture ✨</button> <button class="secondary" id="makeLectureAI">Generate full AI lecture ✨</button> <button class="secondary" id="saveLecture">Save this lecture</button>
+    <div id="lectureOutput" class="note" style="margin-top:18px">Your personalised lesson will appear here.</div><div class="section-title"><h3>My saved lectures</h3></div><div id="lectureLibrary" class="empty">No saved lectures yet.</div>
+    <p class="small">Starter feature: this creates a structured sample outline. Connect an AI service to generate full explanations, narration and video lessons.</p>
+   </div>
+  </section>
+
+  <section id="flashcards" class="page">
+   <h1 class="welcome">Revision <em>Flashcards</em> 🗂️</h1>
+   <p class="subhead">Make your own question-and-answer cards and test your recall.</p>
+   <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+     <h3>Create a flashcard</h3>
+     <div class="field" style="margin-top:15px"><label for="flashQuestion">Question / Front</label><input id="flashQuestion" placeholder="e.g. What is photosynthesis?"></div>
+     <div class="field" style="margin-top:12px"><label for="flashAnswer">Answer / Back</label><textarea class="note-input" id="flashAnswer" placeholder="Write the answer..."></textarea></div>
+     <button class="primary" id="saveFlashcard">Save flashcard</button>
+    </div>
+    <div class="card voice-card" style="display:flex;flex-direction:column;justify-content:center">
+     <div class="tag">YOUR REVISION CARD</div>
+     <div id="flashFace" style="font-size:20px;font-weight:750;line-height:1.5;margin:35px 0">Add a flashcard to begin.</div>
+     <button class="secondary" id="flipFlashcard">Flip card</button>
+     <div class="actions" style="margin-top:12px"><button class="secondary" id="prevFlashcard">← Previous</button><button class="secondary" id="nextFlashcard">Next →</button></div>
+     <p class="small" id="flashCount">0 cards</p>
+    </div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3>Saved cards</h3><div id="flashList" class="empty">No flashcards yet.</div></div>
+  </section>
+
+  <section id="music" class="page">
+   <h1 class="welcome">Study <em>Music</em> 🎧</h1>
+   <p class="subhead">Add a playlist link or choose a focus-friendly listening option.</p>
+   <div class="grid">
+    <div class="card feature"><div class="icon">🎹</div><h3>Instrumental study</h3><p>Try calm instrumental music while reading or taking notes.</p><a class="secondary" href="https://open.spotify.com/search/instrumental%20study" target="_blank" rel="noopener">Find on Spotify ↗</a></div>
+    <div class="card feature"><div class="icon">🌧️</div><h3>Rain ambience</h3><p>Background rain sounds for a quiet study atmosphere.</p><a class="secondary" href="https://open.spotify.com/search/rain%20sounds" target="_blank" rel="noopener">Find rain sounds ↗</a></div>
+    <div class="card feature"><div class="icon">🎼</div><h3>Lo-fi beats</h3><p>Low-key beats for a relaxed study session.</p><a class="secondary" href="https://open.spotify.com/search/lofi%20study" target="_blank" rel="noopener">Find lo-fi ↗</a></div>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <h3>Embed a Spotify playlist</h3>
+    <p class="muted small">Paste a Spotify playlist URL. The embedded player is provided by Spotify and may require sign-in or have playback limits.</p>
+    <div class="chatbar"><input class="chat-input" id="spotifyUrl" placeholder="https://open.spotify.com/playlist/..."><button class="primary" id="loadSpotify">Load playlist</button></div>
+    <div id="spotifyFrame" style="margin-top:16px"></div>
+   </div>
+  </section>
+
+  <section id="customize" class="page">
+   <h1 class="welcome">Design your <em>workspace</em> 🎨</h1>
+   <p class="subhead">Choose how Bloomora looks and feels. Your choices are saved on this device.</p>
+   <div class="grid">
+    <div class="card wide">
+     <h3>Appearance mode</h3><p class="muted">Switch any time between a bright workspace and a low-light workspace.</p>
+     <div class="actions" style="justify-content:flex-start"><button class="secondary" id="chooseLight">☀️ Light mode</button><button class="secondary" id="chooseDark">🌙 Dark mode</button></div>
+    </div>
+    <div class="card">
+     <h3>Accent colour</h3><p class="muted small">Choose the highlight colour used across buttons and details.</p>
+     <div class="field"><select id="accentChoice"><option value="purple">Lavender</option><option value="blue">Ocean blue</option><option value="green">Mint green</option><option value="pink">Rose pink</option><option value="spring">Spring Blossom 🌸</option><option value="sakura">Sakura Pink</option><option value="peach">Peach Cream</option><option value="sage">Sage Garden</option><option value="sky">Cloud Blue</option><option value="berry">Berry Milkshake</option><option value="mono">Minimal Graphite</option></select></div>
+    </div>
+    <div class="card">
+     <h3>Text size</h3><p class="muted small">Make menus and reading areas easier to view.</p>
+     <div class="field"><select id="fontChoice"><option value="normal">Comfortable</option><option value="large">Large</option></select></div>
+    </div>
+    <div class="card">
+     <h3>Layout density</h3><p class="muted small">Choose more breathing room or a compact dashboard.</p>
+     <div class="field"><select id="densityChoice"><option value="spacious">Spacious</option><option value="compact">Compact</option></select></div>
+    </div>
+   </div>
+   <div class="card wide" style="margin-top:16px"><h3>🌷 Bloomora theme gallery</h3><p class="muted small">Choose a complete colour mood. Spring Blossom is a soft baby-pink theme with floral accents.</p><div class="theme-gallery">
+<button class="theme-swatch" data-bloom-theme="spring"><span class="swatch spring-swatch"></span>Spring Blossom</button>
+<button class="theme-swatch" data-bloom-theme="sakura"><span class="swatch sakura-swatch"></span>Sakura</button>
+<button class="theme-swatch" data-bloom-theme="peach"><span class="swatch peach-swatch"></span>Peach Cream</button>
+<button class="theme-swatch" data-bloom-theme="sage"><span class="swatch sage-swatch"></span>Sage Garden</button>
+<button class="theme-swatch" data-bloom-theme="sky"><span class="swatch sky-swatch"></span>Cloud Blue</button>
+<button class="theme-swatch" data-bloom-theme="berry"><span class="swatch berry-swatch"></span>Berry Milkshake</button>
+<button class="theme-swatch" data-bloom-theme="mono"><span class="swatch mono-swatch"></span>Minimal</button>
+</div><div class="field" style="margin-top:16px"><label for="customWallpaper">Optional background image URL</label><input id="customWallpaper" placeholder="Paste an image URL (optional)"></div></div>
+   <div class="actions" style="justify-content:flex-start;margin-top:16px"><button class="primary" id="saveAppearance">Save my interface</button><button class="secondary" id="resetAppearance">Reset defaults</button></div>
+  </section>
+
+  <section id="focus" class="page">
+   <h1 class="welcome">Focus <em>Mode</em> ⏱️</h1><p class="subhead">A simple timer for a focused study session.</p>
+   <div class="card voice-card"><div class="tag">STUDY SESSION</div><div class="timer" id="timerDisplay">00:25:00</div>
+   <div class="actions" style="align-items:end;margin:16px 0">
+    <div class="field"><label for="timerHours">Hours (0–24)</label><input id="timerHours" type="number" min="0" max="24" value="0" style="width:105px"></div>
+    <div class="field"><label for="timerMinutes">Minutes (0–59)</label><input id="timerMinutes" type="number" min="0" max="59" value="25" style="width:105px"></div>
+    <button class="secondary" id="setTimer">Set duration</button>
+   </div>
+   <div class="actions"><button class="primary" id="startTimer">Start</button><button class="secondary" id="pauseTimer">Pause</button><button class="secondary" id="resetTimer">Reset</button></div>
+   <p class="small">Choose any duration from 1 second up to 24 hours. Set a new duration before starting.</p></div>
+  </section>
+
+  <section id="profile" class="page">
+   <h1 class="welcome">My <em>Profile</em> 👤</h1><p class="subhead">Your learning details used to personalise Bloomora.</p>
+   <div class="card"><form id="editProfileForm"><div class="form-grid">
+    <div class="field"><label>Name</label><input id="editName" required></div>
+    <div class="field"><label>Class</label><select id="editClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+    <div class="field"><label>Board</label><select id="editBoard"><option>CBSE</option><option>ICSE</option><option>State Board</option><option>Other</option></select></div>
+    <div class="field"><label>Preferred language</label><select id="editLanguage"><option>English</option><option>Hindi</option></select></div>
+    <div class="field" style="grid-column:1/-1"><label>Subjects</label><input id="editSubjects"></div>
+   </div><button class="primary">Save profile</button> <button type="button" class="secondary" id="resetProfile">Reset profile</button></form></div>
+  </section>
+ 
+  <section id="plans" class="page">
+   <div class="tag">LEARNOVA MEMBERSHIPS</div>
+   <h1 class="welcome">Choose your <em>plan</em> ✨</h1>
+   <p class="subhead">Three-month membership options. Prices shown in INR.</p>
+   <div class="grid plans-grid">
+    <div class="card plan-card"><div class="tag">BASIC</div><h2>Free</h2><p class="price">₹0 <small>/ free</small></p><p>Core study tools and limited demo features.</p><ul><li>Dashboard and notes</li><li>Flashcards and focus timer</li><li>Basic study assistant demo</li></ul><button class="secondary" disabled>Current free access</button></div>
+    <div class="card plan-card featured-plan"><div class="tag">POPULAR</div><h2>Bloomora Plus</h2><p class="price">₹199 <small>/ 3 months</small></p><p>For everyday learning and revision.</p><ul><li>AI chat when connected to an AI backend</li><li>File attachments, subject to service limits</li><li>Personalised lectures and study tools</li></ul><button class="primary" onclick="selectBloomoraPlan('Plus',199)">Choose Plus</button></div>
+    <div class="card plan-card"><div class="tag">ADVANCED</div><h2>Bloomora Pro</h2><p class="price">₹399 <small>/ 3 months</small></p><p>For students who want a richer study workspace.</p><ul><li>Everything in Plus</li><li>Higher service limits where supported</li><li>Advanced study workspace (when enabled)</li></ul><button class="primary" onclick="selectBloomoraPlan('Pro',399)">Choose Pro</button></div>
+   </div>
+   <p class="small">Checkout is not connected yet. These buttons only record your selected plan locally; do not collect or enter payment details until a secure payment gateway and backend are configured.</p>
+  </section>
+<section id="quiz" class="page"><h1 class="welcome">Practice tests</h1><div class="card"><div class="field"><label for="quizTopic">Chapter or topic</label><input id="quizTopic" placeholder="e.g. Chemical reactions"></div><p><button class="primary" id="makeQuiz">Create 5-question test</button></p><div id="quizArea"></div></div></section>
+<section id="progress" class="page"><h1 class="welcome">Your progress</h1><div class="card"><div id="progressView"></div></div><div class="card" style="margin-top:16px"><h3>Daily study reminder</h3><p><input type="time" id="remindAt" value="18:00" class="chat-input"></p><button class="primary" id="setReminder">Set reminder</button> <button class="secondary" id="stopReminder">Turn off</button><p id="remindMsg" class="small"></p></div><p><button class="secondary" id="signOut">Sign out</button> <button class="secondary" id="deleteAccount">Delete account</button></p></section>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let profile = JSON.parse(localStorage.getItem('bloomoraProfile') || 'null');
+let lastVoiceAnswer = '';
+function saveProfile(p){profile=p;localStorage.setItem('bloomoraProfile',JSON.stringify(p));}
+function applyProfile(){
+ $('helloName').textContent=profile.name;$('miniName').textContent=profile.name;$('miniAvatar').textContent=profile.name.trim().charAt(0).toUpperCase()||'S';
+ $('miniClass').textContent='Class '+profile.studentClass+' • '+profile.board;
+ $('boardTag').textContent=profile.board+' • Class '+profile.studentClass;
+ $('welcomeLine').textContent='Your '+profile.board+' learning space for Class '+profile.studentClass+'. Ready to learn something new today?';
+ $('chatContext').textContent='Class '+profile.studentClass+' • '+profile.board+' • '+profile.language+(profile.subjects?' • '+profile.subjects:'');
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const labels={home:'Dashboard',chat:'AI Chatbot',voice:'Voice Assistant',notes:'My Notes',lectures:'Lecture Studio',flashcards:'Flashcards',music:'Study Music',focus:'Focus Mode',customize:'Customize',profile:'My Profile'};
+ $('pageHeading').textContent=labels[id]||'Bloomora AI';
+ if(id==='notes')renderNotes();
+ if(id==='lectures')renderLectureLibrary();
+ if(id==='flashcards')renderFlashcards();
+ if(id==='profile')fillProfile();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$('profileForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('studentName').value.trim();
+ const studentClass=$('studentClass').value;
+ const board=$('studentBoard').value;
+ if(!name || !studentClass || !board){alert('Please enter your name, class and board.');return;}
+ saveProfile({name,studentClass,board,language:$('studentLanguage').value,subjects:$('studentSubjects').value.trim()});
+ startApp();
+});
+function startApp(){$('setup').classList.add('hidden');$('app').classList.remove('hidden');applyProfile();}
+function fillProfile(){ $('editName').value=profile.name;$('editClass').value=profile.studentClass;$('editBoard').value=profile.board;$('editLanguage').value=profile.language;$('editSubjects').value=profile.subjects||'';}
+$('editProfileForm').addEventListener('submit',e=>{e.preventDefault();saveProfile({name:$('editName').value.trim(),studentClass:$('editClass').value,board:$('editBoard').value,language:$('editLanguage').value,subjects:$('editSubjects').value.trim()});applyProfile();alert('Profile updated!');});
+$('resetProfile').addEventListener('click',()=>{if(confirm('Reset your saved profile on this device?')){localStorage.removeItem('bloomoraProfile');location.reload();}});
+function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;}
+function demoAnswer(question){
+ const raw=question.trim(), q=raw.toLowerCase();
+ const lang=profile.language||'English';
+ const inHindi=lang==='Hindi';
+ const say=(en,hi)=>inHindi?hi:en;
+ const math=raw.replace(/,/g,'').match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)\s*=?\s*$/);
+ if(math){
+  const a=Number(math[1]),op=math[2],b=Number(math[3]);let v;
+  if(op==='+')v=a+b;else if(op==='-')v=a-b;else if(op==='*'||op==='×')v=a*b;else if(b===0)return say('Division by zero is undefined.','शून्य से भाग देना अपरिभाषित है।');else v=a/b;
+  return say('Let’s calculate it step by step:\n'+a+' '+op+' '+b+' = '+v+'\n\nAnswer: '+v,'इसे चरणों में हल करते हैं:\n'+a+' '+op+' '+b+' = '+v+'\n\nउत्तर: '+v);
+ }
+ const bank=[
+  {keys:['photosynthesis','प्रकाश संश्लेषण'],en:'Photosynthesis is the process by which green plants prepare food. Chlorophyll absorbs sunlight, and the plant uses carbon dioxide from the air and water from the soil to make glucose. Oxygen is released as a by-product.\n\nWord equation: Carbon dioxide + Water —(sunlight and chlorophyll)→ Glucose + Oxygen.',hi:'प्रकाश संश्लेषण वह प्रक्रिया है जिसमें हरे पौधे अपना भोजन बनाते हैं। क्लोरोफिल सूर्य के प्रकाश को अवशोषित करता है। पौधे कार्बन डाइऑक्साइड और पानी से ग्लूकोज़ बनाते हैं तथा ऑक्सीजन छोड़ते हैं।'},
+  {keys:['quadratic equation','द्विघात समीकरण'],en:'A quadratic equation has the form ax² + bx + c = 0, where a ≠ 0. Its highest power of the variable is 2.\n\nExample: x² − 5x + 6 = 0\nFactorise: (x − 2)(x − 3) = 0\nTherefore, x = 2 or x = 3.\n\nYou can solve quadratic equations by factorisation, completing the square, or the quadratic formula.',hi:'द्विघात समीकरण का सामान्य रूप ax² + bx + c = 0 होता है, जहाँ a ≠ 0। इसमें चर की सबसे बड़ी घात 2 होती है। उदाहरण: x² − 5x + 6 = 0। गुणनखंड करने पर (x − 2)(x − 3) = 0, इसलिए x = 2 या x = 3।'},
+  {keys:['newton','laws of motion','गति के नियम'],en:'Newton’s three laws of motion are: (1) Law of inertia: an object remains at rest or in uniform straight-line motion unless acted on by an unbalanced external force. (2) F = ma: force equals mass × acceleration. (3) Action and reaction: forces occur in equal and opposite pairs acting on different bodies.',hi:'न्यूटन के गति के तीन नियम हैं: (1) जड़त्व का नियम—बाहरी असंतुलित बल न लगने पर वस्तु अपनी विराम या समान गति की अवस्था बनाए रखती है। (2) F = ma—बल = द्रव्यमान × त्वरण। (3) क्रिया-प्रतिक्रिया—हर क्रिया के बराबर और विपरीत प्रतिक्रिया होती है।'},
+  {keys:['democracy','लोकतंत्र'],en:'Democracy is a form of government in which people choose their representatives through elections. Its key features include free and fair elections, political equality, rule of law, accountability, and protection of citizens’ rights.',hi:'लोकतंत्र ऐसी शासन व्यवस्था है जिसमें लोग चुनाव के माध्यम से अपने प्रतिनिधि चुनते हैं। इसकी मुख्य विशेषताएँ स्वतंत्र और निष्पक्ष चुनाव, राजनीतिक समानता, कानून का शासन, जवाबदेही और नागरिक अधिकारों की रक्षा हैं।'},
+  {keys:['globalisation','वैश्वीकरण'],en:'Globalisation is the process of increasing integration and interconnection between countries through trade, investment, technology, information and movement of people. Multinational companies (MNCs) play an important role by setting up or controlling production in more than one country.',hi:'वैश्वीकरण वह प्रक्रिया है जिसमें व्यापार, निवेश, तकनीक और सूचना के माध्यम से विभिन्न देश एक-दूसरे से अधिक जुड़ते हैं। बहुराष्ट्रीय कंपनियाँ एक से अधिक देशों में उत्पादन या व्यवसाय संचालित करके इसमें महत्वपूर्ण भूमिका निभाती हैं।'},
+  {keys:[' ohm','ohm law','ओम का नियम'],en:'Ohm’s law states that, at constant temperature, the current through a conductor is directly proportional to the potential difference across it. Formula: V = IR, where V is voltage, I is current and R is resistance.',hi:'ओम का नियम कहता है कि स्थिर तापमान पर चालक में बहने वाली धारा उसके सिरों के विभवांतर के समानुपाती होती है। सूत्र: V = IR; यहाँ V विभवांतर, I धारा और R प्रतिरोध है।'},
+  {keys:['pythagoras','पाइथागोरस'],en:'Pythagoras’ theorem applies to a right-angled triangle: (hypotenuse)² = (base)² + (perpendicular)². If the two shorter sides are 3 cm and 4 cm, the hypotenuse is √(3² + 4²) = √25 = 5 cm.',hi:'पाइथागोरस प्रमेय समकोण त्रिभुज पर लागू होता है: कर्ण² = आधार² + लंब²। यदि दो छोटी भुजाएँ 3 सेमी और 4 सेमी हैं, तो कर्ण = √(9 + 16) = 5 सेमी।'},
+  {keys:['ap ','arithmetic progression','समांतर श्रेणी'],en:'An arithmetic progression (AP) is a sequence in which the difference between consecutive terms is constant. This constant is the common difference d. The nth term is aₙ = a + (n−1)d, and the sum of n terms is Sₙ = n/2[2a + (n−1)d].',hi:'समांतर श्रेणी (AP) ऐसी संख्या-श्रृंखला है जिसमें लगातार पदों का अंतर समान होता है। इसे सार्व अंतर d कहते हैं। nवाँ पद aₙ = a + (n−1)d तथा n पदों का योग Sₙ = n/2[2a + (n−1)d] है।'}
+ ];
+ const found=bank.find(item=>item.keys.some(k=>q.includes(k.trim())));
+ if(found)return found[inHindi?'hi':'en'];
+ if(q.includes('hello')||q.includes('hi')||q.includes('hey'))return say('Hello! Ask me a school topic, concept, formula, or a calculation. I’ll explain it in a simple way.','नमस्ते! कोई विषय, अवधारणा, सूत्र या गणना पूछिए। मैं इसे सरल तरीके से समझाने की कोशिश करूँगा।');
+ if(q.includes('study plan')||q.includes('revision plan'))return say('A practical revision plan:\n1. List the chapters you need to cover.\n2. Study one concept for 25–40 minutes.\n3. Close the book and recall the key points.\n4. Solve 5–10 questions without looking at notes.\n5. Review mistakes and revisit them the next day.\n\nTell me your subject and exam date for a more specific plan.','एक उपयोगी दोहराई योजना:\n1. पढ़ने वाले अध्यायों की सूची बनाएँ।\n2. 25–40 मिनट एक अवधारणा पढ़ें।\n3. किताब बंद करके मुख्य बातें याद करें।\n4. बिना नोट्स देखे 5–10 प्रश्न हल करें।\n5. गलतियों को सुधारें और अगले दिन फिर दोहराएँ।');
+ return say('I can help, but I need a little more context to give an accurate answer. Please include the subject and exact topic, or paste the full question. I can currently explain common school topics, key formulas and basic calculations; this offline version is not connected to a live AI model.','मैं मदद कर सकता हूँ, लेकिन सही उत्तर देने के लिए थोड़ा संदर्भ चाहिए। कृपया विषय और सटीक टॉपिक लिखें या पूरा प्रश्न भेजें। यह ऑफलाइन संस्करण सामान्य स्कूल विषय, सूत्र और बुनियादी गणनाएँ समझा सकता है; यह अभी लाइव AI मॉडल से जुड़ा नहीं है।');
+}
+function getNotes(){return JSON.parse(localStorage.getItem('bloomoraNotes')||'[]');}
+function renderNotes(){const list=$('notesList');list.innerHTML='';const notes=getNotes();if(!notes.length){list.innerHTML='<div class="empty">No notes yet. Add your first note above.</div>';return;}notes.forEach((n,i)=>{const d=document.createElement('div');d.className='note';const title=document.createElement('strong');title.textContent=n.title;const body=document.createElement('div');body.innerHTML=formatNoteForDisplay(n.body);body.style.whiteSpace='pre-wrap';const del=document.createElement('button');del.className='secondary';del.textContent='Delete';del.style.marginTop='10px';del.onclick=()=>{const arr=getNotes();arr.splice(i,1);localStorage.setItem('bloomoraNotes',JSON.stringify(arr));renderNotes();};d.append(title,body,del);list.appendChild(d);});}
+$('saveNote').addEventListener('click',()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body){alert('Please add a title and note.');return;}const notes=getNotes();notes.unshift({title,body});localStorage.setItem('bloomoraNotes',JSON.stringify(notes));$('noteTitle').value='';$('noteBody').value='';renderNotes();});
+let seconds=1500,initialSeconds=1500,interval=null;
+function drawTimer(){
+ const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
+ $('timerDisplay').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+$('setTimer').onclick=()=>{
+ const h=Number($('timerHours').value),m=Number($('timerMinutes').value);
+ if(!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>24||m<0||m>59||(h===24&&m!==0)){alert('Enter a duration from 0 hours 0 minutes up to exactly 24 hours.');return;}
+ const total=h*3600+m*60;
+ if(total<1){alert('Please choose a duration of at least 1 second.');return;}
+ clearInterval(interval);interval=null;seconds=total;initialSeconds=total;drawTimer();
+};
+$('startTimer').onclick=()=>{if(interval)return;if(seconds<=0)seconds=initialSeconds;interval=setInterval(()=>{if(seconds>0){seconds--;drawTimer();}else{clearInterval(interval);interval=null;alert('Focus session complete! Take a short break.');}},1000);};
+$('pauseTimer').onclick=()=>{clearInterval(interval);interval=null;};
+$('resetTimer').onclick=()=>{clearInterval(interval);interval=null;seconds=initialSeconds;drawTimer();};
+let recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang='en-IN';recognition.interimResults=false;recognition.onstart=()=>{$('voiceStatus').textContent='Listening… speak now';$('micButton').classList.add('listening');};recognition.onend=()=>{$('micButton').classList.remove('listening');if($('voiceStatus').textContent==='Listening… speak now')$('voiceStatus').textContent='Tap to start speaking';};recognition.onerror=ev=>{$('voiceStatus').textContent='Microphone issue: '+ev.error+'. You can try again.';};recognition.onresult=ev=>{const spoken=ev.results[0][0].transcript;$('voiceResult').textContent='You said: '+spoken;lastVoiceAnswer=demoAnswer(spoken);$('voiceResult').textContent+='\n\nBloomora: '+lastVoiceAnswer;$('voiceStatus').textContent='Question recognised. Demo answer ready.';};}
+$('micButton').onclick=()=>{if(!recognition){$('voiceStatus').textContent='Speech recognition is not supported in this browser. Try Chrome or Edge.';return;}try{recognition.lang=profile.language==='Hindi'?'hi-IN':'en-IN';recognition.start();}catch(e){$('voiceStatus').textContent='Please wait a moment and try again.';}};
+$('speakButton').onclick=()=>{if(!lastVoiceAnswer){$('voiceStatus').textContent='Speak a question first.';return;}if(!('speechSynthesis'in window)){$('voiceStatus').textContent='Text-to-speech is not supported here.';return;}speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(lastVoiceAnswer);utter.lang=profile.language==='Hindi'?'hi-IN':'en-IN';speechSynthesis.speak(utter);};
+$('stopSpeakButton').onclick=()=>speechSynthesis.cancel();
+
+// Personalised Lecture Studio: lesson structure uses the student's class, board and language.
+let currentLectureText='';
+function renderLectureLibrary(){
+ const box=$('lectureLibrary');const items=JSON.parse(localStorage.getItem('bloomoraLectures')||'[]');box.innerHTML='';
+ if(!items.length){box.textContent='No saved lectures yet.';return;}
+ items.forEach((item,i)=>{const row=document.createElement('div');row.className='note';const title=document.createElement('strong');title.textContent=item.topic+' — '+item.subject;const meta=document.createElement('div');meta.className='small';meta.textContent='Class '+item.studentClass+' • '+item.board+' • '+item.date;const open=document.createElement('button');open.className='secondary';open.textContent='Open';open.style.marginTop='9px';open.onclick=()=>{$('lectureOutput').textContent=item.content;currentLectureText=item.content;};const del=document.createElement('button');del.className='secondary';del.textContent='Delete';del.style.margin='9px 0 0 8px';del.onclick=()=>{const a=JSON.parse(localStorage.getItem('bloomoraLectures')||'[]');a.splice(i,1);localStorage.setItem('bloomoraLectures',JSON.stringify(a));renderLectureLibrary();};row.append(title,meta,open,del);box.appendChild(row);});
+}
+$('makeLecture').addEventListener('click',()=>{
+ const subject=$('lectureSubject').value.trim()||'General Studies',topic=$('lectureTopic').value.trim();
+ if(!topic){alert('Enter a topic or chapter first.');return;}
+ const style=$('lectureLevel').value,lang=$('lectureLanguage').value;
+ const languageNote=lang==='Hindi'?'भाषा: हिन्दी (यह डेमो रूपरेखा है; वास्तविक AI व्याख्या के लिए AI सेवा जोड़ें)।':'Language: English (this is a demo lesson outline; connect an AI service for a full generated lecture).';
+ currentLectureText=`${topic} — Personalised Lecture\n\nStudent: ${profile.name}\nClass: ${profile.studentClass} • Board: ${profile.board}\nSubject: ${subject}\nExplanation style: ${style}\n${languageNote}\n\n1. LEARNING GOALS\nBy the end of this lesson, you should be able to explain the main ideas of ${topic}, use key terms correctly and answer a question about it.\n\n2. STARTER\nThink of one everyday situation connected to ${topic}. Write what you already know and one question you want answered.\n\n3. CONCEPT-BY-CONCEPT LEARNING\n• Core idea: define the topic in your own words.\n• Important terms: list and explain the key vocabulary.\n• How it works: arrange the main steps or points in a logical order.\n• Example: connect the concept to a familiar example.\n\n4. BOARD-STYLE REVISION\nPrepare a short answer defining ${topic}, then write a longer answer explaining its main features with an example. Check that your answer uses correct subject terminology.\n\n5. QUICK RECALL\nClose your notes and write three important facts. Reopen them and check what you missed.\n\n6. SELF-CHECK\nCan you explain ${topic} to another student in one minute? Which part needs another review?\n\nPersonalisation: this outline is set for Class ${profile.studentClass}, ${profile.board}, and the selected ${style.toLowerCase()} style.\n\nNOTE: This version creates a guided lesson outline, not a complete AI-generated lecture or video.`;
+ const box=document.createElement('div');box.style.whiteSpace='pre-wrap';box.textContent=currentLectureText;$('lectureOutput').replaceChildren(box);
+});
+$('saveLecture').onclick=()=>{if(!currentLectureText){alert('Create or open a lecture first.');return;}const topic=$('lectureTopic').value.trim()||'Saved lecture',subject=$('lectureSubject').value.trim()||'General Studies';const items=JSON.parse(localStorage.getItem('bloomoraLectures')||'[]');items.unshift({topic,subject,studentClass:profile.studentClass,board:profile.board,date:new Date().toLocaleDateString(),content:currentLectureText});localStorage.setItem('bloomoraLectures',JSON.stringify(items));renderLectureLibrary();alert('Lecture saved on this device.');};
+function getFlashcards(){return JSON.parse(localStorage.getItem('bloomoraFlashcards')||'[]');}
+let flashIndex=0,showingAnswer=false;
+function renderFlashcards(){const cards=getFlashcards(),face=$('flashFace');$('flashCount').textContent=cards.length?`Card ${flashIndex+1} of ${cards.length}`:'0 cards';if(!cards.length){face.textContent='Add a flashcard to begin.';$('flashList').textContent='No flashcards yet.';return;}flashIndex=Math.max(0,Math.min(flashIndex,cards.length-1));face.textContent=showingAnswer?cards[flashIndex].answer:cards[flashIndex].question;const list=$('flashList');list.innerHTML='';cards.forEach((c,i)=>{const row=document.createElement('div');row.className='note';const q=document.createElement('strong');q.textContent=c.question;const meta=document.createElement('div');meta.className='small';meta.textContent=c.subject+' • Class '+c.studentClass;const del=document.createElement('button');del.className='secondary';del.textContent='Delete';del.style.marginTop='8px';del.onclick=()=>{const arr=getFlashcards();arr.splice(i,1);localStorage.setItem('bloomoraFlashcards',JSON.stringify(arr));flashIndex=0;showingAnswer=false;renderFlashcards();};row.append(q,meta,del);list.appendChild(row);});}
+$('saveFlashcard').addEventListener('click',()=>{const question=$('flashQuestion').value.trim(),answer=$('flashAnswer').value.trim();if(!question||!answer){alert('Add both a question and an answer.');return;}const cards=getFlashcards();cards.push({question,answer,subject:profile.subjects||'My subjects',studentClass:profile.studentClass});localStorage.setItem('bloomoraFlashcards',JSON.stringify(cards));$('flashQuestion').value='';$('flashAnswer').value='';flashIndex=cards.length-1;showingAnswer=false;renderFlashcards();});
+$('flipFlashcard').onclick=()=>{if(!getFlashcards().length)return;showingAnswer=!showingAnswer;renderFlashcards();};
+$('prevFlashcard').onclick=()=>{const n=getFlashcards().length;if(n){flashIndex=(flashIndex-1+n)%n;showingAnswer=false;renderFlashcards();}};
+$('nextFlashcard').onclick=()=>{const n=getFlashcards().length;if(n){flashIndex=(flashIndex+1)%n;showingAnswer=false;renderFlashcards();}};
+$('loadSpotify').onclick=()=>{const raw=$('spotifyUrl').value.trim();let url;try{url=new URL(raw);}catch(e){alert('Paste a valid Spotify playlist URL.');return;}if(url.hostname!=='open.spotify.com'||!url.pathname.startsWith('/playlist/')){alert('Please use a Spotify playlist URL.');return;}const id=url.pathname.split('/')[2];if(!id){alert('That playlist link does not look valid.');return;}const frame=document.createElement('iframe');frame.title='Spotify playlist';frame.src='https://open.spotify.com/embed/playlist/'+encodeURIComponent(id);frame.width='100%';frame.height='352';frame.style.border='0';frame.style.borderRadius='12px';frame.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';frame.loading='lazy';$('spotifyFrame').replaceChildren(frame);};
+
+// Notes formatting helpers. Formatting is stored as simple markers and rendered as safe text.
+function formatNoteForDisplay(text){return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/_(.*?)_/g,'<em>$1</em>').replace(/__(.*?)__/g,'<u>$1</u>').replace(/^# (.*)$/gm,'<strong>$1</strong>').replace(/^- (.*)$/gm,'• $1');}
+document.querySelectorAll('[data-format]').forEach(btn=>btn.addEventListener('click',()=>{const area=$('noteBody'),a=area.selectionStart,b=area.selectionEnd,selected=area.value.slice(a,b);let insert=selected||'your text',prefix='',suffix='';switch(btn.dataset.format){case'bold':prefix='**';suffix='**';break;case'italic':prefix='_';suffix='_';break;case'underline':prefix='__';suffix='__';break;case'bullet':prefix='- ';insert=selected||'List item';break;case'heading':prefix='# ';insert=selected||'Heading';break;}area.setRangeText(prefix+insert+suffix,a,b,'select');area.focus();}));
+function getAppearance(){return JSON.parse(localStorage.getItem('bloomoraAppearance')||'{"theme":"dark","accent":"purple","font":"normal","density":"spacious"}');}
+function applyAppearance(s){document.body.classList.remove('light','large-text','accent-blue','accent-green','accent-pink','compact-layout');if(s.theme==='light')document.body.classList.add('light');if(s.font==='large')document.body.classList.add('large-text');if(s.accent&&s.accent!=='purple')document.body.classList.add('accent-'+s.accent);if(s.density==='compact')document.body.classList.add('compact-layout');if($('accentChoice'))$('accentChoice').value=s.accent||'purple';if($('fontChoice'))$('fontChoice').value=s.font||'normal';if($('densityChoice'))$('densityChoice').value=s.density||'spacious';}
+function saveTheme(theme){const s={...getAppearance(),theme};localStorage.setItem('bloomoraAppearance',JSON.stringify(s));applyAppearance(s);}
+$('chooseLight').onclick=()=>saveTheme('light');$('chooseDark').onclick=()=>saveTheme('dark');$('quickTheme').onclick=()=>saveTheme(document.body.classList.contains('light')?'dark':'light');
+$('saveAppearance').onclick=()=>{const s={...getAppearance(),accent:$('accentChoice').value,font:$('fontChoice').value,density:$('densityChoice').value};localStorage.setItem('bloomoraAppearance',JSON.stringify(s));applyAppearance(s);alert('Your interface preferences have been saved.');};
+$('resetAppearance').onclick=()=>{const s={theme:'dark',accent:'purple',font:'normal',density:'spacious'};localStorage.setItem('bloomoraAppearance',JSON.stringify(s));applyAppearance(s);};
+applyAppearance(getAppearance());
+if(profile)startApp();
+
+// Bloomora AI chat + attachments. Connect a secure backend at /api/chat.
+const bloomoraSelectedFiles = [];
+const fileInput = document.getElementById('chatFiles');
+const tray = document.getElementById('attachmentTray');
+function renderBloomoraFiles(){
+  tray.innerHTML='';
+  bloomoraSelectedFiles.forEach((f,i)=>{
+    const chip=document.createElement('span'); chip.className='attachment-chip';
+    chip.textContent=f.name+' ('+(f.size/1024/1024).toFixed(1)+' MB) ';
+    const remove=document.createElement('button'); remove.type='button'; remove.textContent='×';
+    remove.style.marginLeft='6px'; remove.onclick=()=>{bloomoraSelectedFiles.splice(i,1);renderBloomoraFiles();};
+    chip.appendChild(remove); tray.appendChild(chip);
+  });
+}
+if(fileInput){
+  fileInput.addEventListener('change',()=>{
+    bloomoraSelectedFiles.push(...Array.from(fileInput.files||[]));
+    renderBloomoraFiles(); fileInput.value='';
+  });
+}
+window.selectBloomoraPlan=function(plan,price){
+  localStorage.setItem('bloomoraSelectedPlan',JSON.stringify({plan,price,duration:'3 months'}));
+  alert(plan+' selected: ₹'+price+' for 3 months. Secure checkout has not been connected yet.');
+};
+const chatFormEl=document.getElementById('chatForm');
+if(chatFormEl){
+ chatFormEl.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const input=document.getElementById('chatInput');
+  const question=input.value.trim();
+  if(!question && !bloomoraSelectedFiles.length)return;
+  const names=bloomoraSelectedFiles.map(f=>f.name);
+  addBubble(question+(names.length?'\n📎 '+names.join(', '):''),'user');
+  input.value='';
+  const sendBtn=chatFormEl.querySelector('button[type="submit"],button:not([type])');
+  if(sendBtn){sendBtn.disabled=true;sendBtn.textContent='Thinking…';}
+  try{
+    const data=new FormData();
+    data.append('message',question);
+    data.append('class',localStorage.getItem('bloomoraProfile')||'');
+    bloomoraSelectedFiles.forEach(f=>data.append('attachments',f,f.name));
+    const response=await fetch('/api/chat',{method:'POST',body:data});
+    if(!response.ok)throw new Error('AI backend is not connected (HTTP '+response.status+').');
+    const result=await response.json();
+    addBubble(result.answer||result.message||'The AI service returned an empty answer.','bot');
+    bloomoraSelectedFiles.length=0;renderBloomoraFiles();
+  }catch(err){
+    addBubble('I can display your message and selected attachments, but a live ChatGPT-style AI response needs a secure backend connected to /api/chat. This standalone HTML file cannot safely contain an AI API key. '+err.message,'bot');
+  }finally{
+    if(sendBtn){sendBtn.disabled=false;sendBtn.textContent='Send';}
+  }
+ });
+}</script>
+
+<style>
+/* Bloomora visual identity and theme gallery */
+:root{--bg:#fff8fc;--panel:#fff;--panel2:#fff0f6;--text:#493b4a;--muted:#8e7d8d;--accent:#e88bb5;--accent2:#b9a2df;--border:rgba(190,125,160,.20);--shadow:0 16px 45px rgba(181,112,151,.12)}
+body{background:var(--bg);color:var(--text)}
+.theme-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.theme-swatch{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:15px;padding:12px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.swatch{display:block;height:35px;border-radius:10px;margin-bottom:8px}
+.spring-swatch{background:linear-gradient(120deg,#f9c8dc,#fff0d9,#cfe8d2)}
+.sakura-swatch{background:linear-gradient(120deg,#f4b6ce,#f9dce8,#d8c4ef)}
+.peach-swatch{background:linear-gradient(120deg,#ffd0b8,#fff0d9,#f5c9bd)}
+.sage-swatch{background:linear-gradient(120deg,#c8d8c0,#eef0d8,#9eb8a0)}
+.sky-swatch{background:linear-gradient(120deg,#c8e4f5,#edf7ff,#b7d2ed)}
+.berry-swatch{background:linear-gradient(120deg,#d9b5d8,#f5d6e8,#c4b5e8)}
+.mono-swatch{background:linear-gradient(120deg,#d6d6d6,#f4f4f4,#a9a9a9)}
+body[data-bloom-theme="spring"]{--bg:#fff7fb;--panel:#fff;--panel2:#ffedf5;--text:#563e4c;--muted:#957d8b;--accent:#e88db7;--accent2:#a9c99c;--border:rgba(210,139,172,.25)}
+body[data-bloom-theme="sakura"]{--bg:#fff5fa;--panel:#fff;--panel2:#fbe7f1;--text:#583d50;--muted:#92788b;--accent:#df82ad;--accent2:#bba1df;--border:rgba(205,132,168,.25)}
+body[data-bloom-theme="peach"]{--bg:#fff8f2;--panel:#fff;--panel2:#fff0e5;--text:#62483e;--muted:#987f72;--accent:#ed9a78;--accent2:#e9bf91;--border:rgba(210,151,120,.24)}
+body[data-bloom-theme="sage"]{--bg:#f6faf4;--panel:#fff;--panel2:#eaf2e6;--text:#3f5143;--muted:#788a7b;--accent:#83a88a;--accent2:#c4b98b;--border:rgba(120,160,130,.25)}
+body[data-bloom-theme="sky"]{--bg:#f4faff;--panel:#fff;--panel2:#e9f4fc;--text:#3c5062;--muted:#778b9d;--accent:#75aeda;--accent2:#9bbde0;--border:rgba(110,160,200,.24)}
+body[data-bloom-theme="berry"]{--bg:#fbf6ff;--panel:#fff;--panel2:#f3eafa;--text:#51415e;--muted:#897b97;--accent:#b58acb;--accent2:#e7a8c6;--border:rgba(170,130,190,.24)}
+body[data-bloom-theme="mono"]{--bg:#f6f6f7;--panel:#fff;--panel2:#ededf0;--text:#303038;--muted:#777780;--accent:#77778d;--accent2:#a4a4b5;--border:rgba(90,90,110,.2)}
+body[data-bloom-theme="spring"] .card,body[data-bloom-theme="sakura"] .card{box-shadow:0 12px 35px rgba(221,145,181,.10)}
+#imageResult img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--border)}
+#imageResult .small{margin-top:8px}
+</style>
+<script>
+(function(){
+ const themes=['spring','sakura','peach','sage','sky','berry','mono'];
+ function applyTheme(theme){
+   if(!themes.includes(theme)) theme='spring';
+   document.body.dataset.bloomTheme=theme;
+   localStorage.setItem('bloomoraTheme',theme);
+   const accent=document.getElementById('accentChoice');
+   if(accent && ['spring','sakura','pink'].includes(theme)) accent.value='pink';
+ }
+ function applyWallpaper(url){
+   if(url && /^https?:\/\//i.test(url)) document.body.style.backgroundImage='linear-gradient(rgba(255,248,252,.88),rgba(255,248,252,.88)),url("'+url.replace(/["\\]/g,'')+'")';
+   else document.body.style.backgroundImage='';
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+   applyTheme(localStorage.getItem('bloomoraTheme')||'spring');
+   const wall=document.getElementById('customWallpaper');
+   if(wall){wall.value=localStorage.getItem('bloomoraWallpaper')||'';applyWallpaper(wall.value);wall.addEventListener('change',()=>applyWallpaper(wall.value));}
+   document.querySelectorAll('[data-bloom-theme]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.bloomTheme)));
+   const save=document.getElementById('saveAppearance');
+   if(save) save.addEventListener('click',()=>{applyTheme(document.getElementById('accentChoice')?.value==='pink'?'spring':(document.body.dataset.bloomTheme||'spring'));if(wall){localStorage.setItem('bloomoraWallpaper',wall.value);applyWallpaper(wall.value);}});
+   const reset=document.getElementById('resetAppearance');
+   if(reset) reset.addEventListener('click',()=>{localStorage.removeItem('bloomoraTheme');localStorage.removeItem('bloomoraWallpaper');applyTheme('spring');if(wall)wall.value='';applyWallpaper('');});
+   async function postAI(path,payload){
+     const response=await fetch(path,{method:'POST',body:payload instanceof FormData?payload:JSON.stringify(payload),headers:payload instanceof FormData?{}:{'Content-Type':'application/json'}});
+     if(!response.ok) throw new Error('AI service unavailable ('+response.status+').');
+     return await response.json();
+   }
+   const lectureBtn=document.getElementById('makeLectureAI');
+   if(lectureBtn) lectureBtn.addEventListener('click',async()=>{
+     const out=document.getElementById('lectureOutput');out.textContent='Creating your personalised lecture…';
+     try{const data=await postAI('/api/lecture',{subject:document.getElementById('lectureSubject').value,topic:document.getElementById('lectureTopic').value,level:document.getElementById('lectureLevel').value,language:document.getElementById('lectureLanguage').value,studentProfile:localStorage.getItem('bloomoraProfile')||''});out.textContent=data.lecture||data.content||'The lecture service returned no content.';}
+     catch(e){out.textContent='A full AI-generated lecture needs the secure /api/lecture backend. '+e.message;}
+   });
+   const notesBtn=document.getElementById('generateNotesAI');
+   if(notesBtn) notesBtn.addEventListener('click',async()=>{
+     const body=document.getElementById('noteBody');body.value='Generating detailed notes…';
+     try{const data=await postAI('/api/notes',{title:document.getElementById('noteTitle').value,topic:document.getElementById('noteTitle').value,profile:localStorage.getItem('bloomoraProfile')||''});body.value=data.notes||data.content||'No notes were returned.';}
+     catch(e){alert('AI note generation is not connected yet. Your existing note has been kept safe.');}
+   });
+   const sumBtn=document.getElementById('summariseNotesAI');
+   if(sumBtn) sumBtn.addEventListener('click',async()=>{
+     const body=document.getElementById('noteBody');const original=body.value;
+     try{const data=await postAI('/api/notes',{mode:'summarise',text:original,title:document.getElementById('noteTitle').value});body.value=data.notes||data.content||'No summary returned.';}
+     catch(e){body.value=original;alert('AI summarisation is not connected yet. Your original note has been kept unchanged.');}
+   });
+   const imageBtn=document.getElementById('generateImageAI');
+   if(imageBtn) imageBtn.addEventListener('click',async()=>{
+     const prompt=document.getElementById('imagePrompt').value.trim(),result=document.getElementById('imageResult');
+     if(!prompt){result.textContent='Enter a description first.';return;}
+     result.textContent='Creating your educational image…';
+     try{const data=await postAI('/api/generate-image',{prompt});
+       if(data.imageUrl){result.innerHTML='';const img=document.createElement('img');img.src=data.imageUrl;img.alt='AI-generated educational illustration';result.appendChild(img);}
+       else if(data.image){result.innerHTML='';const img=document.createElement('img');img.src=data.image.startsWith('data:')?data.image:'data:image/png;base64,'+data.image;img.alt='AI-generated educational illustration';result.appendChild(img);}
+       else result.textContent=data.message||'The image service returned no image.';
+     }catch(e){result.textContent='AI image creation requires a secure /api/generate-image backend. '+e.message;}
+   });
+ });
+})();
+</script>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

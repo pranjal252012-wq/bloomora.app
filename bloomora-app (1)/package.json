@@ -1,0 +1,13 @@
+{
+  "name": "bloomora",
+  "version": "1.0.0",
+  "scripts": {
+    "web": "node -e \"require('fs').copyFileSync('node_modules/@supabase/supabase-js/dist/umd/supabase.js','www/supabase.js')\"",
+    "sync": "npm run web && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0", "@capacitor/core": "^8.0.0", "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0", "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": { "@capacitor/cli": "^8.0.0" }
+}
